@@ -1,5 +1,5 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import {Injectable} from '@angular/core';
+import {BehaviorSubject, Observable} from 'rxjs';
 
 export interface SpeechRecognitionResult {
   transcript: string;
@@ -13,7 +13,7 @@ export interface SpeechError {
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SpeechService {
   private recognition: any;
@@ -38,7 +38,7 @@ export class SpeechService {
     if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
       this.errorSubject.next({
         error: 'unsupported',
-        message: 'Your browser does not support the Web Speech API. Please use Chrome or Edge browser.'
+        message: 'Your browser does not support the Web Speech API. Please use Chrome or Edge browser.',
       });
       return;
     }
@@ -47,22 +47,21 @@ export class SpeechService {
       // Create speech recognition instance
       const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
       this.recognition = new SpeechRecognition();
-      
+
       // Configure recognition settings for better accuracy
       this.recognition.continuous = true;
       this.recognition.interimResults = true;
       this.recognition.lang = this.currentLanguage;
       this.recognition.maxAlternatives = 1;
-      
+
       // Additional settings for better accuracy
       if (this.recognition.serviceURI) {
         this.recognition.serviceURI = 'wss://www.google.com/speech-api/full-duplex/v1/up';
       }
-      
     } catch (error) {
       this.errorSubject.next({
         error: 'initialization-failed',
-        message: 'Failed to initialize speech recognition. Please refresh the page and try again.'
+        message: 'Failed to initialize speech recognition. Please refresh the page and try again.',
       });
       return;
     }
@@ -78,7 +77,7 @@ export class SpeechService {
     if (!this.recognition) {
       this.errorSubject.next({
         error: 'unsupported',
-        message: 'Speech recognition is not supported in this browser.'
+        message: 'Speech recognition is not supported in this browser.',
       });
       return;
     }
@@ -97,13 +96,13 @@ export class SpeechService {
         // Reinitialize recognition to ensure clean state
         const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
         this.recognition = new SpeechRecognition();
-        
+
         // Configure recognition settings for better accuracy
         this.recognition.continuous = true;
         this.recognition.interimResults = true;
         this.recognition.lang = this.currentLanguage;
         this.recognition.maxAlternatives = 1;
-        
+
         // Additional settings for better accuracy
         if (this.recognition.serviceURI) {
           this.recognition.serviceURI = 'wss://www.google.com/speech-api/full-duplex/v1/up';
@@ -111,15 +110,14 @@ export class SpeechService {
 
         // Reattach event handlers
         this.attachEventHandlers();
-        
+
         // Start recognition
         this.recognition.start();
-        
       } catch (error) {
         console.error('Speech recognition start error:', error);
         this.errorSubject.next({
           error: 'start-failed',
-          message: 'Failed to start speech recognition. Please check your microphone permissions and try again.'
+          message: 'Failed to start speech recognition. Please check your microphone permissions and try again.',
         });
       }
     }, 200);
@@ -147,11 +145,11 @@ export class SpeechService {
 
       // Get current transcript without interim results
       const currentTranscript = this.transcriptSubject.value;
-      
+
       // Remove any previous interim results and add new ones
       const baseTranscript = currentTranscript.replace(/\s*\[.*?\]\s*$/, '');
       const newTranscript = baseTranscript + finalTranscript + (interimTranscript ? ` [${interimTranscript}]` : '');
-      
+
       this.transcriptSubject.next(newTranscript.trim());
     };
 
@@ -169,9 +167,9 @@ export class SpeechService {
     // Handle recognition errors
     this.recognition.onerror = (event: any) => {
       this.isListeningSubject.next(false);
-      
+
       let errorMessage = 'An error occurred during speech recognition.';
-      
+
       switch (event.error) {
         case 'no-speech':
           errorMessage = 'No speech was detected. Please try again.';
@@ -200,7 +198,7 @@ export class SpeechService {
 
       this.errorSubject.next({
         error: event.error,
-        message: errorMessage
+        message: errorMessage,
       });
     };
   }

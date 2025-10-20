@@ -1,13 +1,13 @@
-import { Component, OnInit, OnDestroy, ViewChild, ElementRef, inject, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { Subscription } from 'rxjs';
-import { SpeechService, SpeechError } from '../../../../core/services/speech.service';
-import { Store } from '@ngxs/store';
-import { SetSpokenLanguageText } from '../../../../modules/translate/translate.actions';
-import { BaseComponent } from '../../../../components/base/base.component';
-import { takeUntil } from 'rxjs/operators';
+import {Component, OnInit, OnDestroy, ViewChild, ElementRef, inject, Input} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {FormsModule} from '@angular/forms';
+import {HttpClient, HttpClientModule} from '@angular/common/http';
+import {Subscription} from 'rxjs';
+import {SpeechService, SpeechError} from '../../../../core/services/speech.service';
+import {Store} from '@ngxs/store';
+import {SetSpokenLanguageText} from '../../../../modules/translate/translate.actions';
+import {BaseComponent} from '../../../../components/base/base.component';
+import {takeUntil} from 'rxjs/operators';
 
 interface Language {
   code: string;
@@ -23,19 +23,19 @@ interface Language {
   styleUrls: ['./spoken-language-input.component.scss'],
 })
 export class SpokenLanguageInputComponent extends BaseComponent implements OnInit, OnDestroy {
-  @ViewChild('textArea', { static: false }) textArea!: ElementRef<HTMLTextAreaElement>;
+  @ViewChild('textArea', {static: false}) textArea!: ElementRef<HTMLTextAreaElement>;
 
   private store = inject(Store);
   private subscriptions: Subscription[] = [];
 
   // Language options for Indian languages
   languages: Language[] = [
-    { code: 'en-IN', name: 'English (India)', nativeName: 'English' },
-    { code: 'ta-IN', name: 'Tamil', nativeName: 'தமிழ்' },
-    { code: 'hi-IN', name: 'Hindi', nativeName: 'हिन्दी' },
-    { code: 'te-IN', name: 'Telugu', nativeName: 'తెలుగు' },
-    { code: 'ml-IN', name: 'Malayalam', nativeName: 'മലയാളം' },
-    { code: 'kn-IN', name: 'Kannada', nativeName: 'ಕನ್ನಡ' }
+    {code: 'en-IN', name: 'English (India)', nativeName: 'English'},
+    {code: 'ta-IN', name: 'Tamil', nativeName: 'தமிழ்'},
+    {code: 'hi-IN', name: 'Hindi', nativeName: 'हिन्दी'},
+    {code: 'te-IN', name: 'Telugu', nativeName: 'తెలుగు'},
+    {code: 'ml-IN', name: 'Malayalam', nativeName: 'മലയാളം'},
+    {code: 'kn-IN', name: 'Kannada', nativeName: 'ಕನ್ನಡ'},
   ];
 
   selectedLanguage: string = 'en-IN';
@@ -48,7 +48,10 @@ export class SpokenLanguageInputComponent extends BaseComponent implements OnIni
 
   @Input() isMobile = false;
 
-  constructor(public speechService: SpeechService, private http: HttpClient) {
+  constructor(
+    public speechService: SpeechService,
+    private http: HttpClient
+  ) {
     super();
   }
 
@@ -81,7 +84,7 @@ export class SpokenLanguageInputComponent extends BaseComponent implements OnIni
     if (!this.speechService.isSupported()) {
       this.error = {
         error: 'unsupported',
-        message: 'Your browser does not support the Web Speech API. Please use Chrome or Edge browser.'
+        message: 'Your browser does not support the Web Speech API. Please use Chrome or Edge browser.',
       };
     }
   }
@@ -89,12 +92,12 @@ export class SpokenLanguageInputComponent extends BaseComponent implements OnIni
   override ngOnDestroy(): void {
     // Clean up subscriptions
     this.subscriptions.forEach(sub => sub.unsubscribe());
-    
+
     // Stop listening if currently active
     if (this.isListening) {
       this.speechService.stopListening();
     }
-    
+
     super.ngOnDestroy();
   }
 
@@ -104,33 +107,33 @@ export class SpokenLanguageInputComponent extends BaseComponent implements OnIni
   async startRecording(): Promise<void> {
     this.error = null;
     this.successMessage = '';
-    
+
     // Check if speech recognition is supported
     if (!this.speechService.isSupported()) {
       this.error = {
         error: 'unsupported',
-        message: 'Your browser does not support the Web Speech API. Please use Chrome or Edge browser.'
+        message: 'Your browser does not support the Web Speech API. Please use Chrome or Edge browser.',
       };
       return;
     }
-    
+
     // Check microphone permissions first
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await navigator.mediaDevices.getUserMedia({audio: true});
       // If we get here, microphone access is granted
       stream.getTracks().forEach(track => track.stop()); // Stop the test stream
-      
+
       // Set the selected language
       this.speechService.setLanguage(this.selectedLanguage);
-      
+
       // Start listening
       this.speechService.startListening();
-      
     } catch (permissionError) {
       console.error('Microphone permission error:', permissionError);
       this.error = {
         error: 'permission-denied',
-        message: 'Microphone access denied. Please allow microphone permissions and try again. Click the microphone icon in your browser\'s address bar to enable permissions.'
+        message:
+          "Microphone access denied. Please allow microphone permissions and try again. Click the microphone icon in your browser's address bar to enable permissions.",
       };
     }
   }
@@ -209,21 +212,21 @@ export class SpokenLanguageInputComponent extends BaseComponent implements OnIni
       return;
     }
 
-    const blob = new Blob([finalText], { type: 'text/plain' });
+    const blob = new Blob([finalText], {type: 'text/plain'});
     const url = window.URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    
+
     // Generate filename with timestamp
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
     const languageName = this.languages.find(lang => lang.code === this.selectedLanguage)?.name || 'text';
     link.download = `voice-to-text-${languageName}-${timestamp}.txt`;
-    
+
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     window.URL.revokeObjectURL(url);
-    
+
     this.showSuccessMessage('Text downloaded successfully!');
   }
 
@@ -232,7 +235,7 @@ export class SpokenLanguageInputComponent extends BaseComponent implements OnIni
    */
   onLanguageChange(): void {
     this.speechService.setLanguage(this.selectedLanguage);
-    
+
     // If currently listening, restart with new language
     if (this.isListening) {
       this.speechService.stopListening();
@@ -265,10 +268,12 @@ export class SpokenLanguageInputComponent extends BaseComponent implements OnIni
         // Try LibreTranslate
         try {
           const body: any = {q: finalText, source: sourceLang, target: 'en', format: 'text'};
-          const resLibre: any = await this.http.post('https://libretranslate.com/translate', body, {
-            headers: {['Content-Type']: 'application/json'},
-          }).toPromise();
-          this.translatedText = typeof resLibre === 'string' ? resLibre : (resLibre?.translatedText || '');
+          const resLibre: any = await this.http
+            .post('https://libretranslate.com/translate', body, {
+              headers: {['Content-Type']: 'application/json'},
+            })
+            .toPromise();
+          this.translatedText = typeof resLibre === 'string' ? resLibre : resLibre?.translatedText || '';
         } catch (_) {
           this.translatedText = '';
         }
@@ -329,7 +334,7 @@ export class SpokenLanguageInputComponent extends BaseComponent implements OnIni
   private showSuccessMessage(message: string): void {
     this.successMessage = message;
     this.error = null;
-    
+
     // Clear message after 3 seconds
     setTimeout(() => {
       this.successMessage = '';
