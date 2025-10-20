@@ -1,0 +1,13 @@
+import {Component} from '@angular/core';
+import {FormsModule} from '@angular/forms';
+import {SpokenLanguageInputComponent} from './spoken-language-input/spoken-language-input.component';
+import {SignWritingComponent} from '../signwriting/sign-writing.component';
+import {SignedLanguageOutputComponent} from './signed-language-output/signed-language-output.component';
+
+@Component({
+  selector: 'app-spoken-to-signed',
+  templateUrl: './spoken-to-signed.component.html',
+  styleUrls: ['./spoken-to-signed.component.scss'],
+  imports: [FormsModule, SpokenLanguageInputComponent, SignWritingComponent, SignedLanguageOutputComponent],
+})
+export class SpokenToSignedComponent {}

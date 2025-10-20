@@ -1,0 +1,96 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Sign to Text</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="sign-to-text-container">
+    
+    <!-- Camera Section -->
+    <ion-card class="camera-card">
+      <ion-card-header>
+        <ion-card-title>📹 Camera Feed</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="camera-container">
+          <video #videoElement class="video-feed" autoplay muted playsinline></video>
+          <canvas #canvasElement class="overlay-canvas"></canvas>
+        </div>
+        <div class="camera-controls">
+          <ion-button 
+            (click)="startRecognition()" 
+            [disabled]="isRecognizing"
+            expand="block"
+            class="start-btn">
+            {{ isRecognizing ? 'Recognizing...' : 'Start Recognition' }}
+          </ion-button>
+          <ion-button 
+            (click)="stopRecognition()" 
+            [disabled]="!isRecognizing"
+            expand="block" 
+            fill="outline"
+            class="stop-btn">
+            Stop
+          </ion-button>
+        </div>
+        <div class="status">{{ status }}</div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Recognized Text Section -->
+    <ion-card class="text-card">
+      <ion-card-header>
+        <ion-card-title>✋ Recognized Signs</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="recognized-text">
+          {{ recognizedText || 'No signs recognized yet...' }}
+        </div>
+        <ion-button 
+          (click)="clearText()" 
+          [disabled]="!recognizedText"
+          expand="block" 
+          fill="outline"
+          class="clear-btn">
+          Clear Text
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Translation Section -->
+    <ion-card class="translation-card">
+      <ion-card-header>
+        <ion-card-title>🌐 Translation</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item>
+          <ion-label position="stacked">Translate to:</ion-label>
+          <ion-select [(ngModel)]="targetLanguage" placeholder="Select language">
+            <ion-select-option value="ta">Tamil</ion-select-option>
+            <ion-select-option value="hi">Hindi</ion-select-option>
+            <ion-select-option value="te">Telugu</ion-select-option>
+            <ion-select-option value="ml">Malayalam</ion-select-option>
+            <ion-select-option value="kn">Kannada</ion-select-option>
+          </ion-select>
+        </ion-item>
+        
+        <ion-button 
+          (click)="translateText()" 
+          [disabled]="loading || !recognizedText.trim()"
+          expand="block"
+          class="translate-btn">
+          {{ loading ? 'Translating...' : 'Translate' }}
+        </ion-button>
+
+        <div *ngIf="error" class="error-message">{{ error }}</div>
+
+        <div *ngIf="translatedText" class="translated-text">
+          <h4>Translated Text:</h4>
+          <div class="translated-content">{{ translatedText }}</div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+</ion-content>

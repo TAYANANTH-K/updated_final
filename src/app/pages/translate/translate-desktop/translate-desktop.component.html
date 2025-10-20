@@ -1,0 +1,37 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      <app-logo [text]="'translate.logo' | transloco" />
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="main-bg">
+    <div class="container centered">
+      <div id="input-mode-group">
+        @if (spokenToSigned) {
+          <app-translate-input-button mode="text" icon="language" />
+        } @else {
+          <app-translate-input-button mode="webcam" icon="videocam" />
+          <app-translate-input-button mode="upload" icon="cloud-upload" />
+        }
+      </div>
+      <app-drop-pose-file>
+        <div id="translation-card" class="elevated-card">
+          <div class="language-display">
+            <span class="wrap-text main-label">English to Indian Sign Language</span>
+          </div>
+          <div class="divider"></div>
+          <div id="content">
+            @if (spokenToSigned) {
+              <app-spoken-to-signed />
+            } @else {
+              <app-signed-to-spoken />
+            }
+          </div>
+        </div>
+      </app-drop-pose-file>
+    </div>
+  </div>
+</ion-content>

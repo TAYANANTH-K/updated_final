@@ -1,0 +1,91 @@
+<div class="voice-input-container">
+  <!-- Language Selection -->
+  <div class="language-selector">
+    <label for="languageSelect">🌐 Select Language:</label>
+    <select 
+      id="languageSelect" 
+      [(ngModel)]="selectedLanguage" 
+      (change)="onLanguageChange()"
+      [disabled]="isListening">
+      <option *ngFor="let lang of languages" [value]="lang.code">
+        {{ lang.name }} ({{ lang.nativeName }})
+      </option>
+    </select>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="error-message">
+    <strong>⚠️ Error:</strong> {{ error.message }}
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="success-message">
+    <strong>✅ Success:</strong> {{ successMessage }}
+  </div>
+
+  <!-- Recording Indicator -->
+  <div *ngIf="isListening" class="recording-indicator">
+    <div class="recording-dot"></div>
+    <span><strong>Recording...</strong> Speak in {{ getSelectedLanguageNativeName() }}</span>
+  </div>
+
+  <!-- Control Buttons -->
+  <div class="controls">
+    <button 
+      class="btn btn-primary" 
+      (click)="startRecording()" 
+      [disabled]="isListening || !speechService.isSupported()">
+      🎙️ Start Recording
+    </button>
+    
+    <button 
+      class="btn btn-danger" 
+      (click)="stopRecording()" 
+      [disabled]="!isListening">
+      ⛔ Stop Recording
+    </button>
+    
+    <button 
+      class="btn btn-secondary" 
+      (click)="clearText()" 
+      [disabled]="!hasText()">
+      🧹 Clear Text
+    </button>
+
+  </div>
+
+  <!-- Text Display Area -->
+  <div class="text-area-container">
+    <label for="transcriptArea">📝 Transcribed Text:</label>
+    <div class="transcript-display" #textArea>
+      <div *ngIf="speechService.getFinalTranscript()" class="final-text">
+        <strong>Final Text:</strong>
+        <div class="text-content final">
+          {{ speechService.getFinalTranscript() }}
+        </div>
+      </div>
+      <div *ngIf="speechService.getInterimTranscript()" class="interim-text">
+        <strong>Listening:</strong>
+        <div class="text-content interim">
+          {{ speechService.getInterimTranscript() }}
+        </div>
+      </div>
+      <div *ngIf="!speechService.getFinalTranscript() && !speechService.getInterimTranscript()" class="placeholder-text">
+        Your transcribed text will appear here... Start recording to begin!
+      </div>
+    </div>
+  </div>
+
+  
+
+  <!-- Convert to English and show translated text -->
+  <div class="convert-row">
+    <button class="btn btn-primary" (click)="convertToEnglish()" [disabled]="loading || (!speechService.getFinalTranscript().trim() && !speechService.getInterimTranscript().trim())">
+      {{ loading ? 'Converting…' : 'Convert to English' }}
+    </button>
+    <div class="translated" *ngIf="translatedText">
+      <strong>Translated (English):</strong>
+      <div class="translated-box">{{ translatedText }}</div>
+    </div>
+  </div>
+</div>

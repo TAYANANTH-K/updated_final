@@ -1,0 +1,51 @@
+/* Voice Component Specific Styles */
+.instructions {
+  font-size: 0.95rem;
+}
+
+.instructions h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.instructions ol {
+  padding-left: 20px;
+}
+
+.instructions ul {
+  padding-left: 20px;
+}
+
+.instructions li {
+  margin-bottom: 5px;
+}
+
+/* Additional responsive adjustments for voice component */
+@media (max-width: 768px) {
+  .instructions {
+    padding: 15px;
+  }
+  
+  .instructions h3 {
+    font-size: 1.1rem;
+  }
+  
+  .instructions ol,
+  .instructions ul {
+    padding-left: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .instructions {
+    padding: 10px;
+  }
+  
+  .instructions h3 {
+    font-size: 1rem;
+  }
+}
+
+
+
+

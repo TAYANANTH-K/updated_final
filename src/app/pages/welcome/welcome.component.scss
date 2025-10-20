@@ -1,0 +1,85 @@
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 2rem;
+}
+
+.welcome-message {
+  text-align: center;
+  margin-bottom: 3rem;
+  
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--ion-color-primary);
+    margin: 0;
+  }
+}
+
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+.option-card {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 12px;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+  
+  ion-card-header {
+    text-align: center;
+    padding: 1.5rem 1rem 1rem;
+    
+    ion-card-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+      
+      ion-icon {
+        font-size: 1.5rem;
+        color: var(--ion-color-primary);
+      }
+    }
+  }
+  
+  ion-card-content {
+    text-align: center;
+    padding: 0 1rem 1.5rem;
+    
+    p {
+      margin: 0;
+      color: var(--ion-color-medium);
+      font-size: 0.95rem;
+    }
+  }
+}
+
+// Responsive design
+@media (min-width: 768px) {
+  .options-container {
+    flex-direction: row;
+    max-width: 600px;
+  }
+  
+  .option-card {
+    flex: 1;
+  }
+}

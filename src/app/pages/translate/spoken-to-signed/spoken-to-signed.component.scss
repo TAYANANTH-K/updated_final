@@ -1,0 +1,45 @@
+@use '../../../../theme/breakpoints' as breakpoints;
+
+:host {
+  display: grid;
+  width: 100%;
+  grid-template-areas: 'spoken signwriting signed';
+  grid-template-columns: 40% 120px 1fr;
+
+  @media #{breakpoints.$breakpoint-lt-sm} {
+    grid-template-areas: 'signed signed' 'spoken signwriting';
+    grid-template-columns: 1fr 110px;
+
+    app-signed-language-output {
+      border-bottom: 1px solid var(--app-divider-color);
+    }
+  }
+
+  > *:not(:last-child) {
+    border-inline-end: 1px solid var(--app-divider-color);
+  }
+}
+
+app-sign-writing {
+  @media #{breakpoints.$breakpoint-lt-sm} {
+    border: none !important;
+    height: 220px;
+  }
+}
+
+app-signed-language-output {
+  grid-area: signed;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* allow grid child to shrink */
+}
+
+.panel-title {
+  font-weight: 600;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--app-divider-color);
+  background: color-mix(in oklab, var(--ion-color-primary) 6%, transparent);
+}

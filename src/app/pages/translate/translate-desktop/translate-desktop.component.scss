@@ -1,0 +1,206 @@
+@use '../../../../theme/breakpoints' as breakpoints;
+
+@media #{breakpoints.$breakpoint-gt-xs} {
+  .container::before {
+    background-color: var(--app-tinted-background-color);
+    border-bottom: 1px solid var(--app-divider-color);
+    content: '';
+    display: block;
+    height: 106px;
+    width: 100%;
+    position: absolute;
+    z-index: -1;
+    left: 0;
+  }
+}
+
+.container {
+  transition: 0.6s all cubic-bezier(0.4, 0, 0.2, 1);
+
+  @media #{breakpoints.$breakpoint-gt-md} {
+    padding: 48px;
+    padding-top: 0;
+  }
+
+  #input-mode-group {
+    height: 68px;
+    font-family: 'Google Sans', Roboto, Arial, sans-serif;
+    align-items: center;
+    display: flex;
+    gap: 0.5em;
+
+    @media #{breakpoints.$breakpoint-lt-lg} {
+      padding: 0 12px;
+    }
+
+    @media #{breakpoints.$breakpoint-lt-sm} {
+      display: none;
+    }
+  }
+
+  #translation-card {
+    background-color: white;
+    width: 180%;
+    height: 150%;
+    transition: 0.6s width cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 2px 0 rgba(0, 0, 0, 0.37);
+    max-width: 1200px;
+    min-height: 450px;
+    border-radius: 4px;
+    margin-left: auto;
+    margin-right: auto;
+
+    @media (prefers-color-scheme: dark) {
+      background-color: #101010;
+    }
+
+    @media #{breakpoints.$breakpoint-gt-xs} {
+      box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    @media #{breakpoints.$breakpoint-gt-md} {
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    app-language-selectors {
+      border-bottom: 1px solid var(--app-divider-color);
+    }
+  }
+}
+
+ntkme-github-button {
+  margin: 0 8px;
+}
+
+#version {
+  cursor: help;
+  font-family: monospace;
+}
+
+.main-bg {
+  min-height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #7b2ff2 0%, #f357a8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container.centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.elevated-card {
+  background: white;
+  border-radius: 4px;
+  box-shadow: 0 8px 32px 0 rgba(123, 47, 242, 0.15), 0 1.5px 6px 0 rgba(0,0,0,0.08);
+  padding: 2.5rem 2rem 2rem 2rem;
+  max-width: 1200px;
+  width: 100%;
+  margin-top: 2rem;
+  position: relative;
+  border-top: 6px solid #f357a8;
+  transition: box-shadow 0.3s;
+  min-height: 450px;
+}
+
+.elevated-card:hover {
+  box-shadow: 0 12px 40px 0 rgba(123, 47, 242, 0.22), 0 2px 8px 0 rgba(0,0,0,0.12);
+}
+
+.language-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+}
+
+.main-label {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #7b2ff2;
+  letter-spacing: 0.02em;
+  text-align: center;
+  font-family: 'Google Sans', 'Trebuchet MS', Arial, sans-serif;
+}
+
+.divider {
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #7b2ff2 0%, #f357a8 100%);
+  border-radius: 2px;
+  margin: 0 auto 1.5rem auto;
+}
+
+#input-mode-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  gap: 1.2rem;
+  margin-left: 0.1rem;
+}
+
+app-translate-input-button {
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+app-translate-input-button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 16px 0 rgba(123, 47, 242, 0.12);
+}
+
+#content {
+  margin-top: 1.2rem;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 1.15rem;
+  padding: 1.2rem 0.5rem;
+}
+
+.translation-text,
+#signs,
+app-signed-language-output {
+  font-size: 1.2rem;
+  min-height: 120px;
+}
+
+app-signed-language-output, #signs {
+  min-height: 120px;
+}
+
+@media (max-width: 1300px) {
+  .elevated-card, #translation-card {
+    max-width: 98vw;
+  }
+}
+
+@media (max-width: 600px) {
+  .elevated-card, #translation-card {
+    max-width: 99vw;
+    min-height: 280px;
+  }
+  .main-label {
+    font-size: 1.1rem;
+  }
+  .divider {
+    width: 40px;
+  }
+  #content {
+    min-height: 120px;
+    font-size: 1rem;
+    padding: 0.5rem 0.1rem;
+  }
+  app-signed-language-output, #signs {
+    min-height: 60px;
+  }
+}

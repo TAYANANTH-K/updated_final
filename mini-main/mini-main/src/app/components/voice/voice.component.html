@@ -1,0 +1,126 @@
+<div class="content">
+  <!-- Language Selection -->
+  <div class="language-selector">
+    <label for="languageSelect">🌐 Select Language:</label>
+    <select 
+      id="languageSelect" 
+      [(ngModel)]="selectedLanguage" 
+      (change)="onLanguageChange()"
+      [disabled]="isListening">
+      <option *ngFor="let lang of languages" [value]="lang.code">
+        {{ lang.name }} ({{ lang.nativeName }})
+      </option>
+    </select>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="error-message">
+    <strong>⚠️ Error:</strong> {{ error.message }}
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="success-message">
+    <strong>✅ Success:</strong> {{ successMessage }}
+  </div>
+
+  <!-- Recording Indicator -->
+  <div *ngIf="isListening" class="recording-indicator">
+    <div class="recording-dot"></div>
+    <span><strong>Recording...</strong> Speak in {{ getSelectedLanguageNativeName() }}</span>
+  </div>
+
+  <!-- Control Buttons -->
+  <div class="controls">
+    <button 
+      class="btn btn-primary" 
+      (click)="startRecording()" 
+      [disabled]="isListening || !speechService.isSupported()">
+      🎙️ Start Recording
+    </button>
+    
+    <button 
+      class="btn btn-danger" 
+      (click)="stopRecording()" 
+      [disabled]="!isListening">
+      ⛔ Stop Recording
+    </button>
+    
+    <button 
+      class="btn btn-secondary" 
+      (click)="clearText()" 
+      [disabled]="!hasText()">
+      🧹 Clear Text
+    </button>
+    
+    <button 
+      class="btn btn-secondary" 
+      (click)="copyText()" 
+      [disabled]="!hasText()">
+      📋 Copy Text
+    </button>
+    
+    <button 
+      class="btn btn-success" 
+      (click)="downloadText()" 
+      [disabled]="!hasText()">
+      💾 Download Text
+    </button>
+  </div>
+
+  <!-- Text Display Area -->
+  <div class="text-area-container">
+    <label for="transcriptArea">📝 Transcribed Text:</label>
+    <div class="transcript-display" style="border: 2px solid #e1e5e9; border-radius: 10px; padding: 20px; min-height: 200px; background: white; font-family: inherit; font-size: 1rem; line-height: 1.5;">
+      <div *ngIf="speechService.getFinalTranscript()" style="color: #333; margin-bottom: 10px;">
+        <strong>Final Text:</strong>
+        <div style="margin-top: 5px; padding: 10px; background: #f8f9fa; border-radius: 5px; border-left: 3px solid #28a745;">
+          {{ speechService.getFinalTranscript() }}
+        </div>
+      </div>
+      <div *ngIf="speechService.getInterimTranscript()" style="color: #666; font-style: italic;">
+        <strong>Listening:</strong>
+        <div style="margin-top: 5px; padding: 10px; background: #fff3cd; border-radius: 5px; border-left: 3px solid #ffc107;">
+          {{ speechService.getInterimTranscript() }}
+        </div>
+      </div>
+      <div *ngIf="!speechService.getFinalTranscript() && !speechService.getInterimTranscript()" style="color: #999; font-style: italic;">
+        Your transcribed text will appear here... Start recording to begin!
+      </div>
+    </div>
+  </div>
+
+  <!-- Instructions -->
+  <div class="instructions" style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #667eea;">
+    <h3 style="margin-bottom: 15px; color: #333;">📋 How to Use:</h3>
+    <ol style="color: #666; line-height: 1.6;">
+      <li><strong>Select Language:</strong> Choose your preferred language from the dropdown</li>
+      <li><strong>Start Recording:</strong> Click the "Start Recording" button and allow microphone access</li>
+      <li><strong>Speak Clearly:</strong> Speak clearly into your microphone</li>
+      <li><strong>View Text:</strong> Your speech will be converted to text in real-time</li>
+      <li><strong>Stop Recording:</strong> Click "Stop Recording" when finished</li>
+      <li><strong>Copy/Download:</strong> Use the buttons to copy or download your text</li>
+    </ol>
+    
+    <div style="margin-top: 15px; padding: 10px; background: #e3f2fd; border-radius: 5px;">
+      <strong>💡 Tips:</strong>
+      <ul style="margin-top: 5px; color: #666;">
+        <li>Speak clearly and at a moderate pace</li>
+        <li>Use a quiet environment for better accuracy</li>
+        <li>Chrome or Edge browsers work best</li>
+        <li>Allow microphone permissions when prompted</li>
+        <li>If you get an error, try refreshing the page and allowing microphone access again</li>
+      </ul>
+    </div>
+    
+    <div style="margin-top: 15px; padding: 10px; background: #fff3cd; border-radius: 5px; border-left: 3px solid #ffc107;">
+      <strong>⚠️ Troubleshooting:</strong>
+      <ul style="margin-top: 5px; color: #666;">
+        <li>Make sure you're using Chrome or Edge browser</li>
+        <li>Check that your microphone is working and not muted</li>
+        <li>Ensure microphone permissions are allowed for this site</li>
+        <li>Try refreshing the page if speech recognition fails to start</li>
+        <li>Make sure you're not in an incognito/private browsing mode</li>
+      </ul>
+    </div>
+  </div>
+</div>

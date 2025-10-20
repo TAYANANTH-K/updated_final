@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Sign Translate</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="welcome-container">
+    <div class="welcome-message">
+      <h1>Welcome! Connecting...</h1>
+    </div>
+    
+    <div class="options-container">
+      <ion-card class="option-card" (click)="navigateToSignToText()">
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon name="language"></ion-icon>
+            Sign to Text
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>Convert sign language to text</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="option-card" (click)="navigateToTextToSign()">
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon name="text"></ion-icon>
+            Text to Sign
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>Convert text to sign language</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>
